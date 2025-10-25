@@ -14,10 +14,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     remap("n", "<leader>dd", vim.diagnostic.open_float)
     remap("n", "<leader>dl", vim.diagnostic.setloclist)
     remap("n", "K", vim.lsp.buf.hover)
-    remap("n", "<leader>rn", vim.lsp.buf.rename)
-    remap("n", "<leader>ca", vim.lsp.buf.code_action)
-    remap("n", "<leader>dd", vim.diagnostic.open_float)
-    remap("n", "<leader>dl", vim.diagnostic.setloclist)
   end,
 })
 
