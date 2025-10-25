@@ -1,0 +1,9 @@
+{
+    "diagnostics.globals": [
+        "vim",
+        "asjksaf"
+    ],
+    "diagnostics.disable": [
+        "missing-fields"
+    ]
+}
