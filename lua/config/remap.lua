@@ -22,5 +22,3 @@ vim.keymap.set({ "n" }, "-", function()
   local cwd = (#clients > 0 and clients[1].config and clients[1].config.root_dir) or vim.fn.expand("%p:h")
   require("fzf-lua").files({ cwd = cwd })
 end, { noremap = true, silent = true })
-
--- xnoremap <leader>f y:Rg <C-r>"<CR>
