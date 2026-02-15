@@ -17,8 +17,11 @@ set({ "x", "o", "n" }, "}", "<cmd>keepj normal!}<cr>", { noremap = true, silent 
 set({ "x", "o", "n" }, "<c-d>", "<cmd>keepj normal!<c-d><cr>", { noremap = true, silent = true })
 set({ "x", "o", "n" }, "<c-u>", "<cmd>keepj normal!<c-u><cr>", { noremap = true, silent = true })
 
-vim.keymap.set({ "n" }, "-", function()
-  local clients = vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })
-  local cwd = (#clients > 0 and clients[1].config and clients[1].config.root_dir) or vim.fn.expand("%p:h")
-  require("fzf-lua").files({ cwd = cwd })
-end, { noremap = true, silent = true })
+set("n", "<leader>e", function() vim.cmd.args() end)
+
+-- vim.keymap.set({ "n" }, "-", function()
+--   local clients = vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf() })
+--   local cwd = (#clients > 0 and clients[1].config and clients[1].config.root_dir) or vim.fn.expand("%:p:h")
+--   require("fzf-lua").files({ cwd = cwd })
+-- end, { noremap = true, silent = true })
+vim.keymap.set({ "n" }, "-", ":Oil <cr>")

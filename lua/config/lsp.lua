@@ -4,16 +4,16 @@ vim.diagnostic.config({
   update_in_insert = false,
 })
 
+-- local remap = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = args.buf }) end
+
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
-    local remap = function(mode, lhs, rhs) vim.keymap.set(mode, lhs, rhs, { buffer = args.buf }) end
-    remap("n", "gd", vim.lsp.buf.definition)
-    remap("n", "K", vim.lsp.buf.hover)
-    remap("n", "<leader>rn", vim.lsp.buf.rename)
-    remap("n", "<leader>ca", vim.lsp.buf.code_action)
-    remap("n", "<leader>dd", vim.diagnostic.open_float)
-    remap("n", "<leader>dl", vim.diagnostic.setloclist)
-    remap("n", "K", vim.lsp.buf.hover)
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf })
+    vim.keymap.set("n", "K", vim.lsp.buf.hover)
+    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { buffer = args.buf })
+    vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = args.buf })
+    vim.keymap.set("n", "<leader>dd", vim.diagnostic.open_float, { buffer = args.buf })
+    vim.keymap.set("n", "<leader>dl", vim.diagnostic.setloclist, { buffer = args.buf })
   end,
 })
 
@@ -94,7 +94,7 @@ local lsp_configs = {
   },
   ts_ls = {
     cmd = { "typescript-language-server", "--stdio" },
-    filetypes = { "javascript", "javascriptreact" },
+    filetypes = { "javascript", "javascriptreact", "typescript" },
     root_dir = vim.fs.dirname(vim.fs.find({ "package.json", "jsconfig.json" }, { upward = true })[1])
       or vim.fn.getcwd(),
     settings = {

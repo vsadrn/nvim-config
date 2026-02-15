@@ -27,7 +27,7 @@ return {
           "stylua",
         },
         javascript = {
-          "prettier",
+          "biome",
           stop_after_first = true,
         },
         html = {
@@ -57,7 +57,7 @@ return {
       },
       format_on_save = {
         timeout_ms = 500,
-        lsp_format = "fallback",
+        lsp_format = false,
       },
       default_format_opts = {
         lsp_format = "fallback",

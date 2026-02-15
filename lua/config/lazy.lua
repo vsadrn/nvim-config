@@ -18,13 +18,25 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = {
     { import = "plugins" },
+    -- {
+    --   "maxmx03/solarized.nvim",
+    --   lazy = false,
+    --   priority = 1000,
+    --   opts = { transparent = { enabled = true } },
+    --   config = function(_, opts)
+    --     vim.o.termguicolors = true
+    --     vim.o.background = "dark"
+    --     require("solarized").setup(opts)
+    --     vim.cmd.colorscheme("solarized")
+    --   end,
+    -- },
     {
       "ellisonleao/gruvbox.nvim",
       priority = 1000,
       config = function()
         vim.o.background = "dark"
         vim.cmd.colorscheme("gruvbox")
-        vim.cmd("hi Normal guibg=None")
+        vim.cmd("hi Normal guibg=#1d2021")
         vim.cmd("hi NormalFLoat guibg=None")
         vim.cmd("hi SignColumn guibg=None")
         vim.cmd("hi WinSeparator guibg=None guifg=#292929")
